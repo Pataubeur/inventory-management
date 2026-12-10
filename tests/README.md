@@ -18,6 +18,17 @@ tests/
 
 ## Running Tests
 
+### Install test dependencies
+With uv, `cd server && uv sync` installs them (dev group in `pyproject.toml`).
+Without uv, use pip and the server venv:
+```bash
+cd server
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt
+cd ../tests
+../server/.venv/bin/python -m pytest -v
+```
+
 ### Run all tests
 ```bash
 cd tests
